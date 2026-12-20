@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memento Mori - pirrrratking's Instagram Archive</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<!-- Post data for the modal (shared file, loaded once and cached).
+Deferred so the grid parses and paints without waiting on the data. -->
+<script src="js/posts-data.js" defer></script>
+<script src="js/modal.js" defer></script>
+<script src="js/posts-grid.js" defer></script>
+<!-- Leaflet powers the per-post location map in the modal; used on click, so deferred -->
+<script src="vendor/leaflet/leaflet.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<div class="header-content">
+<div class="logo">Memento Mori</div>
+<p class="site-bio">⭐️⭐️⭐️ 🇦🇷🧉
+mostly one piece
+🔞 occasional NSFW !!</p>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="profile-info">
+<div class="profile-details">
+<div class="stats nav-rows">
+<div class="nav-row">
+<span class="nav-service-label" aria-hidden="true"></span>
+<div class="stat">
+<a href="index.html" class="nav-link">
+<span class="stat-count">88</span> days
+</a>
+</div>
+</div>
+<div class="nav-row">
+<span class="nav-service-label">Instagram pirrrratking (2024-2026):</span>
+<div class="stat">
+<a href="posts.html" class="nav-link active" aria-current="page">
+<span class="stat-count">27</span> posts
+</a>
+</div>
+<div class="stat">
+<a href="stories.html" class="nav-link">
+<span class="stat-count">115</span> stories
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sort-options">
+<div class="sort-row">
+<button type="button" class="sort-link active" data-sort="newest" aria-current="true">Newest</button>
+<button type="button" class="sort-link" data-sort="oldest">Oldest</button>
+<button type="button" class="sort-link" data-sort="random">Random</button>
+</div>
+</div>
+<div class="posts-grid" id="postsGrid">
+<a class="grid-item" data-index="0" data-timestamp="1754872320" href="posts.html?post=1754872320">
+<div class="tile-media">
+<img src="thumbnails/2b11f2381534c84ad21901a67ec073a3.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="1" data-timestamp="1753075624" href="posts.html?post=1753075624">
+<div class="tile-media">
+<img src="thumbnails/20a0e924047de57c8599d333e8951147.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="2" data-timestamp="1752936372" href="posts.html?post=1752936372">
+<div class="tile-media">
+<img src="thumbnails/fd2be191a6f1201e007801c60fb29a02.webp" alt="Instagram post">
+<div class="video-indicator">▶ Video</div>
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="3" data-timestamp="1752285317" href="posts.html?post=1752285317">
+<div class="tile-media">
+<img src="thumbnails/2df99f13385c02259e3060e3f4e37e60.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="4" data-timestamp="1752041064" href="posts.html?post=1752041064">
+<div class="tile-media">
+<img src="thumbnails/e03cb574597d19bd95e872a1c2bc3dac.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="5" data-timestamp="1748888741" href="posts.html?post=1748888741">
+<div class="tile-media">
+<img src="thumbnails/20278e14e9582defaeaee8aac62053f6.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="6" data-timestamp="1738933941" href="posts.html?post=1738933941">
+<div class="tile-media">
+<img src="thumbnails/8486a7b29934c1a34e401e0e7fe81fcd.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="7" data-timestamp="1735421123" href="posts.html?post=1735421123">
+<div class="tile-media">
+<img src="thumbnails/25a093923fdaf8bb50e474e779efa80a.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="8" data-timestamp="1730264308" href="posts.html?post=1730264308">
+<div class="tile-media">
+<img src="thumbnails/59137bf1c4a2f780a56a78f8bc0eef4e.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="9" data-timestamp="1729702734" href="posts.html?post=1729702734">
+<div class="tile-media">
+<img src="thumbnails/36ca8f5279dfbf4e2bd5a7d724f6e0c0.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="10" data-timestamp="1729653526" href="posts.html?post=1729653526">
+<div class="tile-media">
+<img src="thumbnails/af9d95ec149057666b8a23c7a11ed531.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 4</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="11" data-timestamp="1729479482" href="posts.html?post=1729479482">
+<div class="tile-media">
+<img src="thumbnails/aada028fe6eaf58ae48319a5e7ae51a9.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="12" data-timestamp="1727926261" href="posts.html?post=1727926261">
+<div class="tile-media">
+<img src="thumbnails/1885d59400afab3d8e6bf8dcd39210c9.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="13" data-timestamp="1727841827" href="posts.html?post=1727841827">
+<div class="tile-media">
+<img src="thumbnails/cd13e13c3aeadb4ee3a0b96b1f174090.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="14" data-timestamp="1727829821" href="posts.html?post=1727829821">
+<div class="tile-media">
+<img src="thumbnails/17ec1d2aa6b05e1141667066412e8fb1.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="15" data-timestamp="1723478277" href="posts.html?post=1723478277">
+<div class="tile-media">
+<img src="thumbnails/56d80bb916f86288fa8b02f1687eca9f.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 4</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="16" data-timestamp="1723477562" href="posts.html?post=1723477562">
+<div class="tile-media">
+<img src="thumbnails/7b57f458375eafa2c0e4a78668346e8b.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 4</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="17" data-timestamp="1723476688" href="posts.html?post=1723476688">
+<div class="tile-media">
+<img src="thumbnails/8c2c5508e0937085cdfe9ff9a0693e58.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="18" data-timestamp="1723474487" href="posts.html?post=1723474487">
+<div class="tile-media">
+<img src="thumbnails/6157de8941ef6054458b4a42180bd2af.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="19" data-timestamp="1723435809" href="posts.html?post=1723435809">
+<div class="tile-media">
+<img src="thumbnails/b2f8ee5d2cff880b278f419aa4962b8a.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="20" data-timestamp="1723435702" href="posts.html?post=1723435702">
+<div class="tile-media">
+<img src="thumbnails/4e0578a9d77d14834f407c71295cb7f2.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="21" data-timestamp="1723435169" href="posts.html?post=1723435169">
+<div class="tile-media">
+<img src="thumbnails/fe1db91bd9d15baee3e5a55ba0235a94.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="22" data-timestamp="1723433701" href="posts.html?post=1723433701">
+<div class="tile-media">
+<img src="thumbnails/85a754de6967487ae2ac452d5cd60244.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="23" data-timestamp="1723433661" href="posts.html?post=1723433661">
+<div class="tile-media">
+<img src="thumbnails/3c264b9b1c34dd93cc0638d6222a1924.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 3</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="24" data-timestamp="1723432914" href="posts.html?post=1723432914">
+<div class="tile-media">
+<img src="thumbnails/9466177559e18873b77b2c1ca4c835e8.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 4</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="25" data-timestamp="1723432791" href="posts.html?post=1723432791">
+<div class="tile-media">
+<img src="thumbnails/e0b159e385c929043fadbe15fa18967b.webp" alt="Instagram post">
+<div class="multi-indicator">⊞ 2</div>
+</div>
+<div class="tile-place"></div>
+</a>
+<a class="grid-item" data-index="26" data-timestamp="1723429208" href="posts.html?post=1723429208">
+<div class="tile-media">
+<img src="thumbnails/46d9451da68514d7b2b11c670a8d1e49.webp" alt="Instagram post">
+</div>
+<div class="tile-place"></div>
+</a>
+</div>
+</main>
+<!-- Modal for post details -->
+<div class="post-modal" id="postModal" role="dialog" aria-modal="true" aria-label="Post" tabindex="-1">
+<button type="button" class="close-modal icon-button" id="closeModal" aria-label="Close">✕</button>
+<button type="button" class="modal-nav modal-prev icon-button" id="modalPrev" aria-label="Previous post">❮</button>
+<button type="button" class="modal-nav modal-next icon-button" id="modalNext" aria-label="Next post">❯</button>
+<div class="post-modal-content">
+<div class="post-media" id="postMedia"></div>
+<div class="post-info">
+<div class="post-header">
+<div class="post-user-info">
+<div class="post-username" id="postUsername">pirrrratking</div>
+<div class="post-place" id="postPlace"></div>
+</div>
+</div>
+<div class="post-caption" id="postCaption"></div>
+<div class="post-stats" id="postStats"></div>
+<div class="post-map" id="postMap" aria-label="Map of post location"></div>
+<div class="post-date" id="postDate"></div>
+</div>
+</div>
+</div>
+<footer>
+<div class="footer-content">
+<p>Generated on 2026-12-20 with
+<a href="https://github.com/antimega/memento-mori">Memento Mori</a>,
+from original code by
+<a href="https://github.com/greg-randall/memento-mori">Greg Randall</a>.</p>
+</div>
+</footer>
+</body>
+</html>

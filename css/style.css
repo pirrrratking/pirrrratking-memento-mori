@@ -1,0 +1,2052 @@
+/* memento_mori/static/css/style.css */
+:root {
+  --instagram-bg: #fafafa;
+  --instagram-border: #dbdbdb;
+  --instagram-text: #262626;
+  --instagram-link: #0095f6;
+  /* Secondary text — 5.18:1 on #fff, 4.96:1 on #fafafa (both pass WCAG AA) */
+  --text-secondary: #6d6d6d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure the hidden attribute always wins, even on elements with an explicit
+   display (e.g. .month-nav is display:flex) */
+[hidden] {
+  display: none !important;
+}
+
+/* Reset for icon controls rendered as <button>; the component classes
+   (.close-modal/.modal-nav/.slideshow-nav/.story-*) supply their own
+   background/size/position, so the visual is unchanged. */
+.icon-button {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Accessibility utilities */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 2000;
+  background: #fff;
+  color: var(--instagram-text);
+  padding: 8px 16px;
+  border-radius: 0 0 4px 4px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Visible keyboard focus (none existed before) */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+.grid-item:focus-visible,
+.story-item:focus-visible,
+.sort-link:focus-visible,
+.city-chip:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--instagram-link);
+  outline-offset: 2px;
+}
+
+/* White ring for controls that sit on the dark viewer overlays */
+.close-modal:focus-visible,
+.modal-nav:focus-visible,
+.slideshow-nav:focus-visible,
+.slideshow-dot:focus-visible,
+.story-close:focus-visible,
+.story-nav:focus-visible,
+.story-pause:focus-visible {
+  outline-color: #fff;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--instagram-bg);
+  color: var(--instagram-text);
+  line-height: 1.5;
+}
+
+/* Masthead and footer are white full-bleed bands; their inner content
+   shares <main>'s max-width and padding so the title, the page content and
+   the footer text all sit on the same left edge. The header scrolls with
+   the page (it holds no navigation — the nav rows live in <main>). */
+header {
+  background-color: white;
+  border-bottom: 1px solid var(--instagram-border);
+  padding: 18px 0;
+}
+
+.header-content,
+.footer-content,
+main {
+  max-width: 975px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+
+main {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.logo {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--instagram-text);
+  text-decoration: none;
+}
+
+.site-bio {
+  margin-top: 6px;
+  max-width: 600px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+footer {
+  background-color: white;
+  border-top: 1px solid var(--instagram-border);
+  padding: 18px 0;
+  margin-top: 40px;
+}
+
+.footer-content {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.footer-content a {
+  color: var(--instagram-link);
+  text-decoration: none;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+
+
+.profile-details .website {
+  margin: 0 0 15px 0;
+  font-size: 14px;
+}
+
+.profile-details .website a {
+  color: var(--instagram-link);
+  text-decoration: none;
+}
+
+.profile-details .website a:hover {
+  text-decoration: underline;
+}
+
+.stats {
+  display: flex;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.stat {
+  margin-right: 40px;
+}
+
+/* Three-row navigation (see _nav.html): overview row, then one row per
+   imported service, each with a data-driven label. One shared grid keeps
+   the links vertically aligned across rows (days/posts/photos in one
+   column, cities/stories/tags in the next); each .nav-row contributes its
+   cells via display:contents, and the labels pin to column 1, which also
+   starts each new grid row. */
+.nav-rows {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  column-gap: 40px;
+  row-gap: 8px;
+  justify-items: start;
+  align-items: baseline;
+}
+
+.nav-rows .nav-row {
+  display: contents;
+}
+
+.nav-rows .stat {
+  margin-right: 0; /* the grid's column-gap spaces the columns */
+}
+
+.nav-service-label {
+  grid-column: 1;
+  color: var(--text-secondary);
+}
+
+/* Narrow screens: four max-content columns overflow, so fall back to
+   wrapped rows with the label on its own line */
+/* The desktop nav is a fixed-width grid: its columns are max-content, so it
+   needs one intrinsic width (currently ~750px for this archive) or it
+   overflows and the page scrolls sideways. The switch to stacked rows has to
+   happen ABOVE that width, not at a conventional 768px — measured overflow
+   begins at ~771px, so 768 would still leave a broken sliver. If a longer
+   username or date range widens the label column, raise this to match; the
+   responsive browser test sweeps widths and will fail if a dead zone opens. */
+@media (max-width: 800px) {
+  .nav-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-rows .nav-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .nav-rows .stat {
+    margin-right: 24px;
+  }
+
+  .nav-service-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+}
+
+.stat-count {
+  font-weight: 600;
+}
+
+.posts-grid {
+  display: grid;
+  /* minmax(0, 1fr): keep columns equal even when a nowrap place caption's
+     min-content width would otherwise inflate its track */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.grid-item {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+}
+
+/* Skip layout and paint for off-screen tiles.
+   ------------------------------------------------------------------
+   The posts, flickr and stories grids server-render EVERY tile. On a large
+   archive that is tens of thousands of tiles and ~30k DOM nodes per page, and
+   laying them all out costs real time on every load — CPU work that no amount
+   of HTTP caching avoids.
+
+   content-visibility lets the browser skip layout/painting for tiles outside
+   the viewport, which is nearly all of them. contain-intrinsic-size supplies
+   placeholder dimensions so the scrollbar doesn't jump; the `auto` keyword
+   makes the browser remember each tile's real size once rendered, so the fixed
+   fallback only applies to tiles not yet seen (its exact value is
+   viewport-dependent and stops mattering after first paint).
+
+   Measured on a 6,283-post / 6,062-story archive: forced layout 125ms -> 22ms
+   on the posts grid and 89ms -> 31ms on the stories grid, scroll height
+   unchanged. The timeline and cities pages build a month at a time and use
+   .timeline-posts/.timeline-stories, so they don't need this. */
+.posts-grid > .grid-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 293px auto 313px;
+}
+
+/* The square image box inside a post tile; the place caption sits below.
+   .otd-tile is the cloned post tile in the "On this day" view (it drops the
+   .grid-item class so the viewers don't bind to it). */
+.grid-item .tile-media,
+.otd-tile .tile-media {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+.grid-item img,
+.grid-item video,
+.otd-tile img,
+.otd-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  aspect-ratio: 1/1;
+}
+
+.tile-place {
+  min-height: 20px;
+  padding: 3px 2px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-item:hover img,
+.grid-item:hover video,
+.otd-tile:hover img,
+.otd-tile:hover video {
+  transform: scale(1.05);
+}
+
+.multi-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 2;
+}
+
+.video-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.post-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.post-modal-content {
+  display: flex;
+  /* Leave a gutter on each side so the between-post arrows (.modal-nav,
+     pinned to the viewport edges) never overlap the within-post carousel
+     arrows (.slideshow-nav, pinned to the image edges). */
+  max-width: min(1200px, 100% - 160px);
+  margin: 30px auto;
+  background-color: white;
+  height: calc(100vh - 60px);
+  max-height: 800px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.post-media {
+  flex: 1;
+  background-color: black;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-media img,
+.post-media video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.post-info {
+  width: 340px;
+  border-left: 1px solid var(--instagram-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.post-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--instagram-border);
+  display: flex;
+  align-items: center;
+}
+
+
+.post-username {
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.post-user-info {
+  flex-grow: 1;
+}
+
+/* Small locator map in the post modal (shown only when the post has coords) */
+.post-map {
+  display: none;
+  height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0;
+  z-index: 0; /* keep Leaflet panes under the modal controls */
+}
+
+/* Emoji blue-dot map pin (🔵) — replaces Leaflet's default teardrop marker on
+   every map. Leaflet's .leaflet-div-icon otherwise paints a white box with a
+   grey border behind the glyph, so both are cleared here. Sized to the
+   iconSize/iconAnchor set where the marker is built (map.js, modal.js,
+   flickr-viewer.js, cities.html). */
+.mm-emoji-pin {
+  background: none;
+  border: 0;
+  font-size: 12px;
+  line-height: 18px;         /* = iconSize: centres the ~12px glyph vertically
+                                with a couple of px clearance top and bottom, so
+                                the emoji's ascent overshoot can't clip at the
+                                top (visible on iOS Safari) */
+  text-align: center;
+}
+
+/* map.html marker-cluster bubbles: blue gradations in place of the vendored
+   green/yellow/orange. The number-bearing inner circle is opaque so the dark
+   count keeps a guaranteed contrast ratio on every tier (all pass WCAG AA);
+   the outer ring stays translucent as a halo. Double-class selectors beat the
+   vendored single-class rules, which load after this file on map.html. */
+.marker-cluster.marker-cluster-small     { background-color: rgba(207, 227, 254, 0.5); }
+.marker-cluster.marker-cluster-small div { background-color: #cfe3fe; }
+.marker-cluster.marker-cluster-medium     { background-color: rgba(157, 196, 246, 0.5); }
+.marker-cluster.marker-cluster-medium div { background-color: #9dc4f6; }
+.marker-cluster.marker-cluster-large     { background-color: rgba(107, 168, 236, 0.5); }
+.marker-cluster.marker-cluster-large div { background-color: #6ba8ec; }
+
+/* Map text uses the site font (Absans + its ss04 letterforms), not Leaflet's
+   bundled Helvetica. The container rule covers cities.html popups plus the
+   attribution and zoom controls; the marker-cluster counts set their own font
+   in the vendored CSS, so they need the second, more specific rule. Both
+   vendor sheets load after this file, hence the extra specificity. */
+main .leaflet-container {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+.leaflet-marker-icon.marker-cluster div {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
+/* Editor: profile bio box — in the page flow, not a floating .editor-panel */
+.editor-bio {
+  max-width: 600px;
+  margin: 0 0 20px;
+}
+
+.editor-bio label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.editor-bio textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid var(--instagram-border, #dbdbdb);
+  border-radius: 8px;
+}
+
+/* Tags page: filter box above the (reused) city-chip index */
+.tags-container {
+  margin-top: 30px;
+}
+
+.tag-filter {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid var(--instagram-border, #dbdbdb);
+  border-radius: 8px;
+}
+
+/* With ~8k chips the index needs a bounded, scrollable area */
+.tag-index {
+  max-height: 40vh;
+  overflow-y: auto;
+  align-content: flex-start;
+}
+
+/* Flickr viewer extras (tags, albums, description, backlink) */
+.flickr-desc {
+  white-space: pre-line; /* descriptions are plain text with newlines */
+}
+
+.flickr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px; /* the "Tags" section label above carries the top gap */
+}
+
+.flickr-tag {
+  background-color: #efefef;
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: #262626;
+  text-decoration: none; /* chips are links to the tag navigator */
+}
+
+.flickr-tag:hover {
+  background-color: #e2e2e2;
+}
+
+/* Small muted heading above the viewer's album links */
+.flickr-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  margin: 10px 0 4px;
+}
+
+.flickr-albums {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.flickr-album-link {
+  background-color: #fff;
+  border: 1px solid var(--instagram-border, #dbdbdb);
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: #262626;
+  text-decoration: none; /* chips are links to the album navigator */
+}
+
+.flickr-album-link:hover {
+  background-color: #f5f5f5;
+}
+
+.post-place {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.share-button {
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.share-button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.share-button svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+}
+
+.post-caption {
+  padding: 16px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.post-date {
+  padding: 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  border-top: 1px solid var(--instagram-border);
+}
+
+.post-stats {
+  padding: 12px 16px;
+  color: var(--instagram-text);
+  font-size: 14px;
+  border-top: 1px solid var(--instagram-border);
+  display: flex;
+  gap: 16px;
+}
+
+.post-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-stat-icon {
+  font-size: 16px;
+}
+
+.likes-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-prev {
+  left: 20px;
+}
+
+.modal-next {
+  right: 20px;
+}
+
+.slideshow-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.7);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.slideshow-nav:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.slideshow-prev {
+  left: 10px;
+}
+
+.slideshow-next {
+  right: 10px;
+}
+
+.slideshow-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 8px 0;
+  border-radius: 20px;
+  width: auto;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.slideshow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin: 0 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.slideshow-dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.slideshow-dot.active {
+  background-color: white;
+}
+
+.media-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform: translateX(0);
+}
+
+.media-slide img,
+.media-slide video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.media-slide.active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.media-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.file-input-container {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid var(--instagram-border);
+  border-radius: 4px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.sort-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+}
+
+.sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 5px 0;
+  width: 100%;
+  max-width: 600px;
+}
+
+.sort-link {
+  margin: 0 10px;
+  color: var(--instagram-text);
+  text-decoration: none;
+  padding: 5px 0;
+  position: relative;
+  transition: color 0.2s;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-link:hover {
+  color: var(--instagram-link);
+}
+
+.sort-link.active {
+  color: var(--instagram-link);
+  font-weight: 600;
+}
+
+.sort-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--instagram-link);
+}
+
+@media (max-width: 768px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .post-modal-content {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    margin: 30px auto 0;
+    border-radius: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  .post-media {
+    height: 50vh;
+    width: 100%;
+    min-height: 300px;
+    position: relative;
+  }
+
+  .post-info {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--instagram-border);
+  }
+
+
+  .stat {
+    margin-right: 20px;
+  }
+
+  .post-modal {
+    overflow-y: auto;
+    padding-top: 0;
+  }
+
+  .media-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .media-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .media-slide img,
+  .media-slide video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 480px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .profile-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+
+  .stats {
+    justify-content: center;
+  }
+
+
+  .sort-options {
+    padding: 5px;
+  }
+
+  .sort-row {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sort-link {
+    margin: 5px;
+    padding: 5px 0;
+    flex: 0 0 auto;
+  }
+}
+
+/* ---- Stories: grid, tiles, thumbnails, and hover-reveal date overlay ----
+   Single source of truth. The .story-item base is shared with the timeline and
+   cities story tiles, which layer .timeline-story-tile on top (see below). */
+.stories-container {
+  margin-top: 30px;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.story-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.story-item:hover {
+  transform: translateY(-5px);
+}
+
+/* Stories-page grid tiles: slightly stronger lift + 9:16 thumbnail box */
+.stories-grid .story-item {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+/* Same off-screen skipping as .posts-grid > .grid-item above — see the long
+   comment there for why. */
+.stories-grid > .story-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 175px auto 311px;
+}
+
+.story-media {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.story-media img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Date overlay on the stories grid, revealed on hover */
+.story-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.story-item:hover .story-info {
+  opacity: 1;
+}
+
+.story-date {
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: white;
+  opacity: 1;
+}
+
+.story-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Story caption styles removed as they're now used for alt text */
+
+.video-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Navigation links */
+.nav-link {
+  margin-right: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: #262626;
+  border-bottom: 2px solid #262626;
+}
+
+/* Mobile-specific fixes */
+@media (max-width: 768px) {
+
+  /* Ensure the modal takes up the full screen */
+  .post-modal {
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  /* Make modal content take full width */
+  .post-modal-content {
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Explicitly set post-media height */
+  .post-media {
+    height: 50vh !important;
+    /* Important to override any inline styles */
+    min-height: 300px !important;
+    width: 100%;
+    flex: 0 0 auto;
+    /* Don't grow or shrink */
+  }
+
+  /* Ensure media container fills the available space */
+  .media-container {
+    position: relative;
+    width: 100%;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fix media slides */
+  .media-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure images don't exceed container */
+  .media-slide img,
+  .media-slide video {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Make post info section scroll independently if needed */
+  .post-info {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    max-height: 50vh;
+  }
+}
+
+.story-viewer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* Explicitly use viewport height */
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 2001;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+}
+
+.story-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 2001;
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-prev {
+  left: 20px;
+}
+
+.story-next {
+  right: 20px;
+}
+
+.story-progress-container {
+  /* Stories no longer auto-advance, so the countdown bar is hidden. */
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  z-index: 2001;
+}
+
+.story-progress {
+  height: 100%;
+  width: 0%;
+  background-color: white;
+  transition: width 10s linear;
+}
+
+.story-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-media-container {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden; /* Important to hide slides that move outside the container */
+}
+
+.story-media-container img,
+.story-media-container video {
+  width: 100%;
+  height: 100%; 
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.story-info-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+}
+
+/* Caption styles removed as they're now used for alt text */
+.story-info-overlay .story-date {
+  font-size: 14px;
+  opacity: 1;
+  color: white;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .story-media-container img,
+  .story-media-container video {
+    max-height: 80vh;
+  }
+  
+  .story-nav {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+  
+  .story-close {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+  
+  .story-info-overlay {
+    padding: 15px;
+  }
+  
+  .story-info-overlay .story-caption {
+    font-size: 14px;
+  }
+  
+  .story-info-overlay .story-date {
+    font-size: 12px;
+  }
+}
+
+/* Navigation links */
+.nav-link {
+  color: #0095f6;
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #00376b;
+  text-decoration: underline;
+}
+
+.nav-link.active {
+  font-weight: 600;
+  color: #262626;
+  border-bottom: 2px solid #262626;
+}
+
+/* Timeline page */
+.timeline-container {
+  margin-top: 30px;
+}
+
+/* Story viewer pieces the stories page defines inline; needed here so the
+   viewer embedded on the timeline page is styled too */
+.story-pause {
+  /* The pause control only governed auto-advance timing, which is now off. */
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 70px;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 2001;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+}
+
+.story-media-container video {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.timeline-day {
+  margin-bottom: 40px;
+}
+
+.timeline-day-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.timeline-row-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 10px 0 6px;
+}
+
+.timeline-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.timeline-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+/* Tiles are links; keep them looking like the grid tiles */
+a.timeline-tile,
+a.timeline-story-tile,
+a.grid-item,
+a.story-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.timeline-story-tile {
+  position: relative;
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #000;
+}
+
+.timeline-story-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.timeline-story-tile:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+  .timeline-posts {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  /* Fixed 3 across, not auto-fill: minmax(80px) fits a 4th column on wider
+     phones (e.g. iPhone Pro), leaving the story thumbnails too small. The
+     stories-page grid gets the same treatment (its minmax(150px) auto-fill
+     otherwise drops to 2, which is too big). Both live here — after the base
+     .stories-grid rule above — so they win the cascade over it. */
+  .timeline-stories,
+  .stories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stories-grid {
+    gap: 8px;
+  }
+}
+
+/* Cities page */
+.cities-container {
+  margin-top: 30px;
+}
+
+.city-map {
+  height: 400px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  z-index: 0; /* keep Leaflet panes under the post/story viewer overlays */
+}
+
+/* Flickr city editor: tiles start selected; clicking one drops it from the
+   batch about to be tagged. The deselected state has to read as "excluded"
+   at a glance across a grid of hundreds. */
+.editor-selection {
+  margin: 16px 0;
+}
+
+.editor-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.editor-selection-count {
+  margin-right: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#flickrEditGrid .grid-item {
+  cursor: pointer;
+}
+
+/* The tick is the ONLY thing that distinguishes selected from deselected:
+   the photos themselves stay untouched — full colour, full opacity — so the
+   grid reads as photographs rather than as a UI state map. It therefore has
+   to hold up against any image: white ring, dark outer edge, both states
+   the same size and position so only the fill changes. */
+#flickrEditGrid .tile-media::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  background: #0095f6;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 3;
+}
+
+#flickrEditGrid .grid-item.deselected .tile-media::after {
+  content: '';                 /* empty ring: excluded, nothing else changes */
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Map page: one clustered map of every geotagged item, with the selected
+   cluster's items listed underneath. */
+.map-container {
+  margin-top: 30px;
+}
+
+.pin-map {
+  height: 60vh;
+  min-height: 320px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  z-index: 0; /* keep Leaflet panes under the post/story viewer overlays */
+}
+
+.map-hint {
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+#mapTitle:focus-visible {
+  outline: 3px solid #0095f6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  /* Shorter map so the selection heading and the first tiles stay in view
+     when a cluster is picked. */
+  .pin-map {
+    height: 45vh;
+  }
+}
+
+.city-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #dbdbdb;
+  border-radius: 18px;
+  text-decoration: none;
+  color: #262626;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+  background: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  /* Flickr machine tags (ffffound:id=<40 hex chars>, foursquare:venue=<hex>,
+     uploaded:by=…) are single unbreakable tokens, wider than a phone's
+     content box. Without these the chip stays at its min-content width and
+     overflows sideways — and because .tag-index sets overflow-y, overflow-x
+     computes to auto rather than visible, so the overflow surfaces as a
+     horizontal scrollbar over the whole index.
+     `anywhere`, not `break-word`: only `anywhere` shrinks min-content, which
+     is what the flex item is sized from. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  /* Buttons centre their text by default; a wrapped chip reads better with
+     its continuation lines under the start of the label. No effect on
+     single-line chips, which are shrink-to-fit. */
+  text-align: left;
+}
+
+.city-chip:hover {
+  background: #fafafa;
+  border-color: var(--text-secondary);
+}
+
+.city-chip.active {
+  background: #262626;
+  border-color: #262626;
+  color: #fff;
+}
+
+.city-chip.active .city-chip-count {
+  color: #dbdbdb;
+}
+
+.city-chip-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* "View city" control inside a map popup — a button styled as a link */
+.popup-view-link {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--instagram-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.city-section {
+  scroll-margin-top: 70px;
+}
+
+/* Editor page */
+.editor-intro {
+  margin: 30px 0 10px;
+  color: #262626;
+}
+
+.editor-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1500;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  padding: 14px 16px;
+  width: 240px;
+}
+
+.editor-panel label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.editor-panel input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.editor-counts {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  min-height: 15px;
+}
+
+.editor-warning {
+  font-size: 12px;
+  color: #c62828;
+  min-height: 15px;
+}
+
+.editor-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.editor-actions button {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #0095f6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editor-actions button:hover {
+  background: #1877f2;
+}
+
+.editor-actions button.editor-secondary {
+  background: #efefef;
+  color: #262626;
+}
+
+.editor-actions button.editor-secondary:hover {
+  background: #dbdbdb;
+}
+
+.tag-day-btn {
+  margin-left: 10px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 400;
+  border: 1px solid #dbdbdb;
+  border-radius: 12px;
+  background: #fff;
+  color: #262626;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.tag-day-btn:hover {
+  background: #fafafa;
+  border-color: var(--text-secondary);
+}
+
+.editor-grid .timeline-tile,
+.editor-grid .timeline-story-tile {
+  cursor: copy;
+}
+
+.city-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.editor-grid .tagged-current {
+  outline: 3px solid #0095f6;
+  outline-offset: -3px;
+}
+
+/* Star sits top-left: video/multi indicators own the top-right corner
+   and city badges own the bottom-left */
+.fav-badge,
+.fav-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 13px;
+  line-height: 1;
+  color: #ffd700;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 3px 5px;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.editor-mode {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.editor-mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #262626;
+  font-size: 13px;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+body.fav-mode .tag-day-btn {
+  display: none;
+}
+
+body.fav-mode .editor-panel input[type="text"] {
+  opacity: 0.5;
+}
+
+body.fav-mode .editor-grid .timeline-tile,
+body.fav-mode .editor-grid .timeline-story-tile {
+  cursor: pointer;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 10px;
+}
+
+.month-nav select {
+  padding: 8px 10px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.month-nav button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.month-nav button:hover:not(:disabled) {
+  background: #fafafa;
+  border-color: var(--text-secondary);
+}
+
+.month-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The Timeline / "On this day" view toggle reuses the shared .sort-options /
+   .sort-row / .sort-link styling (the Newest/Oldest/Random row on the other
+   pages), so it needs no rules of its own. */
+
+/* "On this day" content */
+.on-this-day {
+  margin-top: 10px;
+}
+
+.otd-year {
+  margin-bottom: 40px;
+}
+
+.otd-year-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.otd-empty {
+  color: var(--text-secondary);
+  margin-top: 20px;
+}
+
+/* Editor page navigation */
+.editor-nav {
+  display: flex;
+  gap: 24px;
+  margin: 25px 0 0;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.editor-nav-link {
+  padding: 8px 2px 10px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.editor-nav-link.active {
+  color: #262626;
+  border-bottom: 2px solid #262626;
+  margin-bottom: -1px;
+}
+
+/* City text editor page */
+.editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 15px 0 25px;
+}
+
+.editor-bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.editor-bar-actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #0095f6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editor-bar-actions button:hover {
+  background: #1877f2;
+}
+
+.editor-bar-actions button.editor-secondary {
+  background: #efefef;
+  color: #262626;
+}
+
+.editor-bar-actions button.editor-secondary:hover {
+  background: #dbdbdb;
+}
+
+.city-card {
+  border: 1px solid #dbdbdb;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+.city-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0 0 10px;
+}
+
+.city-card-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}
+
+.city-card-pip {
+  color: #0095f6;
+  font-size: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.city-card textarea {
+  width: 100%;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.city-text-preview {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fafafa;
+  border: 1px solid #efefef;
+  border-radius: 6px;
+}
+
+/* Rendered city text (cities page + editor preview) */
+.city-text {
+  max-width: 44em;
+  color: #262626;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.city-text p {
+  margin: 0 0 10px;
+}
+
+.city-text h1,
+.city-text h2,
+.city-text h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+.city-text ul,
+.city-text ol {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.city-text a {
+  color: #00376b;
+}
+
+.city-text blockquote {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid #dbdbdb;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  /* On narrow screens the floating panel would cover the content;
+     dock it in the flow instead */
+  .editor-panel {
+    position: static;
+    width: auto;
+    margin: 15px 0;
+    box-shadow: none;
+  }
+}
+
+/* Respect the user's reduced-motion preference. Targeted (not a blanket
+   transition:none) so the story auto-progress timing bar is preserved. */
+@media (prefers-reduced-motion: reduce) {
+  .grid-item img,
+  .grid-item video,
+  .otd-tile img,
+  .otd-tile video,
+  .timeline-story-tile img,
+  .story-item,
+  .city-chip,
+  .media-slide,
+  .modal-nav,
+  .slideshow-nav,
+  .slideshow-dot,
+  .sort-link,
+  .nav-link,
+  .share-button {
+    transition: none !important;
+  }
+
+  .grid-item:hover img,
+  .grid-item:hover video,
+  .otd-tile:hover img,
+  .otd-tile:hover video,
+  .timeline-story-tile:hover img,
+  .story-item:hover,
+  .city-chip:hover {
+    transform: none !important;
+  }
+}

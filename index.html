@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memento Mori - pirrrratking's Timeline</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<!-- Post and story data for the in-page viewers. All deferred so the
+body parses and paints without waiting on ~3MB of data JS; defer
+preserves execution order and runs before DOMContentLoaded. -->
+<script src="js/posts-data.js" defer></script>
+<script src="js/stories-data.js" defer></script>
+<script src="js/timeline-months.js" defer></script>
+<script src="js/modal.js" defer></script>
+<script src="js/stories.js" defer></script>
+<script src="js/month-nav.js" defer></script>
+<script src="js/on-this-day.js" defer></script>
+<!-- Leaflet powers the per-post location map in the modal; used on click, so deferred -->
+<script src="vendor/leaflet/leaflet.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<div class="header-content">
+<div class="logo">Memento Mori</div>
+<p class="site-bio">⭐️⭐️⭐️ 🇦🇷🧉
+mostly one piece
+🔞 occasional NSFW !!</p>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="profile-info">
+<div class="profile-details">
+<div class="stats nav-rows">
+<div class="nav-row">
+<span class="nav-service-label" aria-hidden="true"></span>
+<div class="stat">
+<a href="index.html" class="nav-link active" aria-current="page">
+<span class="stat-count">88</span> days
+</a>
+</div>
+</div>
+<div class="nav-row">
+<span class="nav-service-label">Instagram pirrrratking (2024-2026):</span>
+<div class="stat">
+<a href="posts.html" class="nav-link">
+<span class="stat-count">27</span> posts
+</a>
+</div>
+<div class="stat">
+<a href="stories.html" class="nav-link">
+<span class="stat-count">115</span> stories
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sort-options">
+<div class="sort-row" role="group" aria-label="Timeline view">
+<button type="button" id="viewTimeline" class="sort-link active" aria-pressed="true">Timeline</button>
+<button type="button" id="viewOnThisDay" class="sort-link" aria-pressed="false">On this day</button>
+</div>
+</div>
+<div class="month-nav" id="monthNav">
+<button type="button" id="olderMonth" title="Older month" aria-label="Older month">←</button>
+<select id="monthSelect" aria-label="Select month">
+<option value="2026-08">August 2026 (7)</option>
+<option value="2026-07">July 2026 (3)</option>
+<option value="2026-06">June 2026 (1)</option>
+<option value="2026-05">May 2026 (3)</option>
+<option value="2026-02">February 2026 (2)</option>
+<option value="2026-01">January 2026 (2)</option>
+<option value="2025-12">December 2025 (2)</option>
+<option value="2025-11">November 2025 (5)</option>
+<option value="2025-10">October 2025 (5)</option>
+<option value="2025-09">September 2025 (4)</option>
+<option value="2025-08">August 2025 (2)</option>
+<option value="2025-07">July 2025 (18)</option>
+<option value="2025-06">June 2025 (9)</option>
+<option value="2025-05">May 2025 (4)</option>
+<option value="2025-04">April 2025 (5)</option>
+<option value="2025-03">March 2025 (1)</option>
+<option value="2025-02">February 2025 (8)</option>
+<option value="2025-01">January 2025 (14)</option>
+<option value="2024-12">December 2024 (4)</option>
+<option value="2024-11">November 2024 (1)</option>
+<option value="2024-10">October 2024 (19)</option>
+<option value="2024-09">September 2024 (9)</option>
+<option value="2024-08">August 2024 (14)</option>
+</select>
+<button type="button" id="newerMonth" title="Newer month" aria-label="Newer month">→</button>
+</div>
+<div class="timeline-container">
+<div class="timeline-month" data-month="2026-08">
+<section class="timeline-day">
+<h2 class="timeline-day-header">August 30, 2026</h2>
+<div class="timeline-row-label">2 stories</div>
+<div class="timeline-stories">
+<a class="story-item timeline-story-tile" data-index="0" data-timestamp="1788052421" href="stories.html?story=1788052421">
+<img src="thumbnails/stories/a292fcc2223310f04fbff689581e37ce.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/be41460e.mp4';">
+<div class="video-indicator">▶</div>
+</a>
+<a class="story-item timeline-story-tile" data-index="1" data-timestamp="1788052162" href="stories.html?story=1788052162">
+<img src="thumbnails/stories/1409a1b03504cbe24e93151408d5da99.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/8bbb3be3.mp4';">
+<div class="video-indicator">▶</div>
+</a>
+</div>
+</section>
+<section class="timeline-day">
+<h2 class="timeline-day-header">August 21, 2026</h2>
+<div class="timeline-row-label">2 stories</div>
+<div class="timeline-stories">
+<a class="story-item timeline-story-tile" data-index="2" data-timestamp="1787348247" href="stories.html?story=1787348247">
+<img src="thumbnails/stories/e72b7e74b3da1ccc4f863ed54838fdd1.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/313401f9.mp4';">
+<div class="video-indicator">▶</div>
+</a>
+<a class="story-item timeline-story-tile" data-index="3" data-timestamp="1787316926" href="stories.html?story=1787316926">
+<img src="thumbnails/stories/7457196d8b02068c4ecee30b6bc0f33e.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/924cac1f.webp';">
+</a>
+</div>
+</section>
+<section class="timeline-day">
+<h2 class="timeline-day-header">August 14, 2026</h2>
+<div class="timeline-row-label">3 stories</div>
+<div class="timeline-stories">
+<a class="story-item timeline-story-tile" data-index="4" data-timestamp="1786728670" href="stories.html?story=1786728670">
+<img src="thumbnails/stories/a0a3434cad5d21e576548d0d8936273f.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/62c47a2d.webp';">
+</a>
+<a class="story-item timeline-story-tile" data-index="5" data-timestamp="1786728593" href="stories.html?story=1786728593">
+<img src="thumbnails/stories/d13894792ddadc24e4ac8cc75470902a.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/cd38dc2a.webp';">
+</a>
+<a class="story-item timeline-story-tile" data-index="6" data-timestamp="1786728478" href="stories.html?story=1786728478">
+<img src="thumbnails/stories/6b3425798ecf77452031b941a8b247d8.webp" alt="Instagram story" onerror="this.onerror=null; this.src='media/other/92184103.webp';">
+</a>
+</div>
+</section>
+</div>
+</div>
+<div id="onThisDay" class="on-this-day" hidden></div>
+</main>
+<!-- Modal for post details -->
+<div class="post-modal" id="postModal" role="dialog" aria-modal="true" aria-label="Post" tabindex="-1">
+<button type="button" class="close-modal icon-button" id="closeModal" aria-label="Close">✕</button>
+<button type="button" class="modal-nav modal-prev icon-button" id="modalPrev" aria-label="Previous post">❮</button>
+<button type="button" class="modal-nav modal-next icon-button" id="modalNext" aria-label="Next post">❯</button>
+<div class="post-modal-content">
+<div class="post-media" id="postMedia"></div>
+<div class="post-info">
+<div class="post-header">
+<div class="post-user-info">
+<div class="post-username" id="postUsername">pirrrratking</div>
+<div class="post-place" id="postPlace"></div>
+</div>
+</div>
+<div class="post-caption" id="postCaption"></div>
+<div class="post-stats" id="postStats"></div>
+<div class="post-map" id="postMap" aria-label="Map of post location"></div>
+<div class="post-date" id="postDate"></div>
+</div>
+</div>
+</div>
+<!-- Story Viewer -->
+<div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Story" tabindex="-1">
+<button type="button" class="story-close icon-button" id="storyClose" aria-label="Close">✕</button>
+<button type="button" class="story-pause icon-button" id="storyPause" aria-label="Pause" aria-pressed="false">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" id="pauseIcon">
+<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" fill="white"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" id="playIcon" style="display:none;">
+<path d="M8 5v14l11-7z" fill="white"/>
+</svg>
+</button>
+<button type="button" class="story-nav story-prev icon-button" id="storyPrev" aria-label="Previous story">❮</button>
+<button type="button" class="story-nav story-next icon-button" id="storyNext" aria-label="Next story">❯</button>
+<div class="story-progress-container">
+<div class="story-progress" id="storyProgress"></div>
+</div>
+<div class="story-content">
+<div class="story-media-container" id="storyMedia"></div>
+<div class="story-info-overlay">
+<div class="story-date" id="storyDate"></div>
+</div>
+</div>
+</div>
+<footer>
+<div class="footer-content">
+<p>Generated on 2026-12-20 with
+<a href="https://github.com/antimega/memento-mori">Memento Mori</a>,
+from original code by
+<a href="https://github.com/greg-randall/memento-mori">Greg Randall</a>.</p>
+</div>
+</footer>
+</body>
+</html>
